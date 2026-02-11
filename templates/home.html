@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PGourmet API Portal</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .btn-custom {
+            border-radius: 12px;
+            font-weight: 500;
+            padding: 12px 20px;
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center text-center">
+        <div class="col-lg-8">
+            <div class="card p-5">
+                <h1 class="mb-4 fw-bold text-primary">🐶 PGourmet API Portal</h1>
+                <p class="lead mb-5">Welcome to the backend system. Choose where you want to go:</p>
+                
+                <div class="row g-3">
+                    <!-- Admin -->
+                    <div class="col-md-4">
+                        <a href="{% url 'admin:index' %}" class="btn btn-dark btn-custom w-100">
+                            🔑 Admin Panel
+                        </a>
+                    </div>
+                    <!-- DRF -->
+                    <div class="col-md-4">
+                        <!-- <a href="/auth/" class="btn btn-primary btn-custom w-100"> -->
+                        <a href="/api/" class="btn btn-primary btn-custom w-100">
+                            📡 DRF API
+                        </a>
+                    </div>
+                    <!-- Github -->
+                    <div class="col-md-4">
+                        <!-- <a href="/auth/" class="btn btn-primary btn-custom w-100"> -->
+                        <a href="https://github.com/CahyadiBINUS26/api-PGourmet/" 
+                        target="_blank" 
+                        class="btn btn-dark btn-custom w-100">
+                            🐙 GitHub Repo
+                        </a>
+                    </div>
+                    
+                    <!-- User Templates dropdown -->
+                    <!-- <div class="col-md-4">
+                        <div class="dropdown">
+                            <button class="btn btn-success btn-custom w-100 dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                👤 User Pages
+                            </button>
+                            <ul class="dropdown-menu w-100">
+                                <li><a class="dropdown-item" href="/templates/users/signup.html">📝 Signup</a></li>
+                                <li><a class="dropdown-item" href="/templates/users/login.html">🔐 Login</a></li>
+                                <li><a class="dropdown-item" href="/templates/users/passwordreset_form.html">🔑 Password Reset</a></li>
+                                <li><a class="dropdown-item" href="/templates/users/emaillog_list.html">📧 Email Log</a></li>
+                                <li><a class="dropdown-item" href="/templates/users/petprofile_list.html">🐾 Pet Profiles</a></li>
+                            </ul>
+                            <ul class="dropdown-menu w-100">
+                                <li><a class="dropdown-item" href="{% url 'signup_page' %}">📝 Signup</a></li>
+                                <li><a class="dropdown-item" href="{% url 'login_page' %}">🔐 Login</a></li>
+                                <li><a class="dropdown-item" href="{% url 'passwordreset_page' %}">🔑 Password Reset</a></li>
+                                <li><a class="dropdown-item" href="{% url 'emaillog_page' %}">📧 Email Log</a></li>
+                                <li><a class="dropdown-item" href="{% url 'petprofile_page' %}">🐾 Pet Profiles</a></li>
+                            </ul>
+                        </div>
+                    </div> -->
+                </div>
+                
+                <p class="mt-5 text-muted">Built with ❤️ using Django & DRF</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

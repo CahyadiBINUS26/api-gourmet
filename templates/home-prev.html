@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DogStore 🐶 Home</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f9f9f9;
+        margin: 0;
+        padding: 0;
+      }
+      header {
+        background-color: #444;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+      }
+      nav {
+        text-align: center;
+        margin-top: 10px;
+      }
+      nav a {
+        margin: 0 10px;
+        text-decoration: none;
+        color: #007bff;
+      }
+      main {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+        background: white;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      section {
+        margin-bottom: 30px;
+      }
+      h2 {
+        color: #333;
+        margin-top: 40px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 5px;
+      }
+      ul {
+        list-style: none;
+        padding-left: 0;
+      }
+      li {
+        margin: 4px 0;
+      }
+      .tag {
+        font-size: 0.9em;
+        color: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Welcome to DogStore 🐶</h1>
+      <nav>
+        {% if user.is_authenticated %}
+        <span>Hello, {{ user.username }}!</span> |
+        <a href="{% url 'account_logout' %}">Logout</a>
+        {% else %}
+        <a href="{% url 'account_login' %}">Login</a>
+        <a href="{% url 'account_signup' %}">Sign up</a>
+        {% endif %} |
+        <a href="/admin/">Admin</a>
+        <a href="/api/">API</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <h2>Core</h2>
+        <ul>
+          <li>
+            <a href="{% url 'product_list' %}">Products</a> |
+            {% comment %} <span class="tag">CRUD</span> {% endcomment %}
+          </li>
+          <li>
+            {% comment %} <a href="{% url 'category_list' %}">Categories</a> | {% endcomment %}
+            {% comment %} <span class="tag">CRUD</span> {% endcomment %}
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Cart & Orders</h2>
+        <ul>
+          {% comment %} <li><a href="{% url 'cart_list' %}">Carts</a></li>
+          <li><a href="{% url 'cartitem_list' %}">Cart Items</a></li>
+          <li><a href="{% url 'order_list' %}">Orders</a></li>
+          <li><a href="{% url 'shipment_list' %}">Shipments</a></li> {% endcomment %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Coupons & Discounts</h2>
+        <ul>
+          {% comment %} <li><a href="{% url 'coupon_list' %}">Coupons</a></li> {% endcomment %}
+          <li>
+            {% comment %} <a href="{% url 'couponcategory_list' %}">Coupon Categories</a> {% endcomment %}
+          </li>
+          {% comment %} <li><a href="{% url 'couponproduct_list' %}">Coupon Products</a></li> {% endcomment %}
+          {% comment %} <li><a href="{% url 'usercoupon_list' %}">User Coupons</a></li> {% endcomment %}
+          <li>
+            {% comment %} <a href="{% url 'discountproduct_list' %}">Discount Products</a> {% endcomment %}
+          </li>
+          {% comment %} <li><a href="{% url 'orderdiscount_list' %}">Order Discounts</a></li> {% endcomment %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Reviews & Favorites</h2>
+        <ul>
+          {% comment %} <li><a href="{% url 'productreview_list' %}">Product Reviews</a></li>
+          <li><a href="{% url 'recommendation_list' %}">Recommendations</a></li>
+          <li><a href="{% url 'favorite_list' %}">Favorites</a></li> {% endcomment %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Pets & Feeding</h2>
+        <ul>
+          {% comment %} <li><a href="{% url 'petprofile_list' %}">Pet Profiles</a></li> {% endcomment %}
+          <li>
+            {% comment %} <a href="{% url 'feedingcalculation_list' %}" {% endcomment %}
+              >Feeding Calculations</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>System</h2>
+        <ul>
+          {% comment %} <li><a href="{% url 'passwordreset_list' %}">Password Resets</a></li>
+          <li><a href="{% url 'emaillog_list' %}">Email Logs</a></li> {% endcomment %}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

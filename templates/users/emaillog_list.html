@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Email Log List - DogStore</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="container mt-5">
+    <h2>Email Logs</h2>
+    <a href="{% url 'emaillog_create' %}" class="btn btn-primary mb-3"
+      >Add Email Log</a
+    >
+
+    <table class="table table-bordered table-striped text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>User</th>
+          <th>Subject</th>
+          <th>Body</th>
+          <th>Sent At</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in emaillogs %}
+        <tr>
+          <td>{{ log.user.email }}</td>
+          <td>{{ log.subject }}</td>
+          <td>{{ log.body|truncatechars:50 }}</td>
+          <td>{{ log.sent_at }}</td>
+          <td>
+            <a
+              href="{% url 'emaillog_update' log.pk %}"
+              class="btn btn-warning btn-sm"
+              >Edit</a
+            >
+            <a
+              href="{% url 'emaillog_delete' log.pk %}"
+              class="btn btn-danger btn-sm"
+              >Delete</a
+            >
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>
